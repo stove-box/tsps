@@ -224,7 +224,6 @@ const clanWars = M.defineMinigameScript({
   description:
     "Fights a Clan Wars battle for a chat-channel. A captain opens their own channel, calls for fighters and challenges the other captain; " +
     "a fighter joins the captain who calls for their team, or fights for the channel they are in.",
-  activity: "clan-wars",
   params: {
     role: { type: "choice", label: "Role", choices: ["fighter", "captain"], default: "fighter" },
     team: { type: "number", label: "Team (0: any)", default: 0, min: 0, max: 9 },

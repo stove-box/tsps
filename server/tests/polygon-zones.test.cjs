@@ -184,7 +184,7 @@ test("a plan deploys fighters on open PvP ground around the Exchange using real 
   const errors = [];
   const context = () => Triggers._test.context({
     S: { log: (_, detail) => errors.push(detail.error) }, trigger, run: pending,
-    deps: { activityOf: () => null, deployBots: ({ location }) => ({ spawned: ["Guard" + spawns.push(location)] }) },
+    deps: { deployBots: ({ location }) => ({ spawned: ["Guard" + spawns.push(location)] }) },
   });
   const pass = context();
   spawns.length = 0;

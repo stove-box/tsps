@@ -84,7 +84,6 @@ const forestry = {
   description:
     "Cuts trees with a forestry kit on and takes part in every event that comes of it: feeds the sapling, cuts the roots, tends the bushes, " +
     "prunes the entlings, builds beehives, saves the fox and so on, for Anima-infused bark.",
-  activity: "forestry",
   params: {
     grove: { type: "choice", label: "Trees", choices: ["willow", "maple", "yew"], default: "willow" },
     logs: { type: "choice", label: "With the logs", choices: ["bank", "drop"], default: "bank" },

@@ -141,24 +141,16 @@ test("a choice given with _ for spaces, as ::bot sends it, still matches its id"
   assert.throws(() => Scripts.resolveParams(script, { routine: "yew_trees" }), /Routine must be one of/);
 });
 
-test("deploys keep to the world's allowed bot activities", (t) => {
+test("a world config that still has the old Bots:allowedActivities stops no deploy", (t) => {
   const saved = { api: Host.host.api, scripts: Host.host.scripts };
   t.after(() => Object.assign(Host.host, saved));
-  let allowed = ["developer", "castle-wars", "soul-wars"];
-  Host.host.api = { getPluginConfig: (key) => (key === "Bots:allowedActivities" ? allowed : undefined), emitCustomEvent() {} };
+  Host.host.api = { getPluginConfig: (key) => (key === "Bots:allowedActivities" ? ["bounty-hunter"] : undefined), emitCustomEvent() {} };
   Host.host.scripts = null;
-  const deploy = (activity) => Host.deploy({ script: "no_such_script", at: { x: 3200, y: 3200, z: 0 }, activity });
-  // Past the world's checks, a deploy fails only on the made-up script.
-  assert.throws(() => deploy(undefined), /No bot script/, "a deploy with no activity is a developer's");
-  assert.throws(() => deploy("castle-wars"), /No bot script/);
-  assert.throws(() => deploy("bounty-hunter"), /does not allow bounty-hunter bots/);
-  allowed = ["castle-wars"];
-  assert.throws(() => deploy(undefined), /does not allow developer bots/);
-  const startup = (source) => Host.deploy({ script: "no_such_script", at: { x: 3200, y: 3200, z: 0 }, source });
-  assert.throws(() => startup("population"), /does not allow world bots/, "the startup population is the world's own");
-  assert.throws(() => startup("population:wilderness-pvp"), /does not allow world bots/);
-  allowed = ["world"];
-  assert.throws(() => startup("population:wilderness-pvp"), /No bot script/);
+  const deploy = (more) => Host.deploy({ script: "no_such_script", at: { x: 3200, y: 3200, z: 0 }, ...more });
+  // A deploy fails only on the made-up script, whoever starts it.
+  for (const more of [{}, { activity: "castle-wars" }, { source: "population" }, { source: "trigger:my-own-plan_1" }]) {
+    assert.throws(() => deploy(more), /No bot script/, JSON.stringify(more));
+  }
 });
 
 test("sandboxed code: player API only, no server, blocked calls refused, limits hold", { skip: !Sandbox.isAvailable() && "isolated-vm is not installed" }, async () => {

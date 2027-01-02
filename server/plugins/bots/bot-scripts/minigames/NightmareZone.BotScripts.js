@@ -140,7 +140,6 @@ const nightmareZone = {
   description:
     "Dreams at the Nightmare Zone: pays Dominic's coffer, orders a Rumble or an Endurance, fights the bosses with melee for points and takes the " +
     "power-ups. It wakes when its supplies are gone; with `again` it stocks up at the bank and dreams again.",
-  activity: "nightmare-zone",
   params: {
     dream: { type: "choice", label: "Dream", choices: Object.keys(DREAMS), default: "rumble" },
     level: { type: "choice", label: "Difficulty", choices: Object.keys(LEVELS), default: "normal" },

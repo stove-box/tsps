@@ -57,7 +57,7 @@ const GRAND_EXCHANGE = Object.freeze({ x: 3164, y: 3488, z: 0 });
 /** `--stressTest[=count]` (Server.ts): that many stress_test bots at the Grand Exchange. */
 function deployStressTest(count) {
   try {
-    const spawned = Control.actions.deploy({ script: "stress_test", count, location: GRAND_EXCHANGE, prefix: "Stress", source: "stress-test", activity: "developer" }).spawned;
+    const spawned = Control.actions.deploy({ script: "stress_test", count, location: GRAND_EXCHANGE, prefix: "Stress", source: "stress-test" }).spawned;
     console.info(`[Bots] --stressTest: ${spawned.length} bots at the Grand Exchange`);
   } catch (error) {
     console.warn(`[Bots] --stressTest: ${error.message}`);
@@ -98,10 +98,6 @@ module.exports = {
     [POPULATION_CONFIG]: {
       type: "json", label: "Bots at startup", default: [],
       help: "Started at startup: bot plans by id and bot groups, e.g. [\"wilderness-pvp\", {\"script\":\"roam\",\"count\":5,\"at\":{\"x\":3164,\"y\":3416,\"z\":0}}].",
-    },
-    "Bots:allowedActivities": {
-      type: "json", label: "Bot activities allowed", defaultText: "Every activity",
-      help: "A list of the activities bots may log in for; any other is refused, e.g. [\"bounty-hunter\", \"last-man-standing\"]. Activities: world (the startup population), bounty-hunter, last-man-standing, castle-wars, soul-wars, pest-control, developer (::bot, the admin panels, the agent MCP, --stressTest).",
     },
     [Host.RETREAT_CHANCE_CONFIG]: {
       type: "number", label: "PvP bot retreat teleport chance (%)", default: Host.DEFAULT_RETREAT_CHANCE, integer: true, min: 0, max: 100,

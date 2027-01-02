@@ -149,7 +149,6 @@ const lastManStanding = M.defineMinigameScript({
   description:
     "Plays Last Man Standing: talks to Lisa for its mode, waits in the waiting area, then in the arena wears what it finds, " +
     "keeps out of the fog, opens chests with its keys and fights the nearest free survivor. A running last-man-standing plan fills waiting areas with these.",
-  activity: "last-man-standing",
   params: {
     mode: { type: "choice", label: "Mode", choices: ["casual", "competitive", "highstakes"], default: "competitive" },
     again: { type: "boolean", label: "Queue again after a game", default: false },

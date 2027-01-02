@@ -302,31 +302,14 @@ Edgeville example:
 }
 ```
 
-## Bot activities
+## Bots
 
-`pluginConfig` `"Bots:allowedActivities"` limits what bots log in for. Unset, every kind
-does. A list lets only those activities log bots in, and any other is refused: `world` (the
-`Bots:population` startup bots and the PvP plan included),
-`bounty-hunter`, `last-man-standing`, `castle-wars`, `soul-wars`, `pest-control` and `developer`
-(`::bot`, `::bots`, the admin panels, plans deployed by hand, the agent MCP, `--stressTest`). The
-minigames' own switches, such as `LastManStanding:seedBots`, still apply on top.
+A world has no bots of its own until its host starts some: bot plans in `BOT_PLANS_RUN` (the `.env`,
+see [bot deployment](../server/docs/agents/bot-deployment.md)), or `pluginConfig` `"Bots:population"`,
+which names bot plans and bot groups to log in at startup. No world setting limits which plans or
+scripts may run.
 
-```json
-{
-  "pluginConfig": { "Bots:allowedActivities": ["bounty-hunter", "last-man-standing"] }
-}
-```
-
-The shipped `world.json` lists every activity except `world`: OSRS has no bots of its own in the
-world, and the minigames keep their fill-ins. To bring a startup population back (the
-`wilderness-pvp` plan's hotspots and roamers, say), add `"world"` to the list in your
-`world.local.json`, or set the key to `null` for every activity:
-
-```json
-{
-  "pluginConfig": { "Bots:allowedActivities": null }
-}
-```
+`"Bots:allowedActivities"`, which did, is gone: a config that still has it loads, and the key does nothing.
 
 ## PvP mode
 
@@ -414,7 +397,6 @@ After changing a plugin's `description` or `config`, run `yarn --cwd server worl
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Bots:allowedActivities` | json | *Every activity* | **Bot activities allowed.** A list of the activities bots may log in for; any other is refused, e.g. ["bounty-hunter", "last-man-standing"]. Activities: world (the startup population), bounty-hunter, last-man-standing, castle-wars, soul-wars, pest-control, developer (::bot, the admin panels, the agent MCP, --stressTest). |
 | `Bots:population` | json | `[]` | **Bots at startup.** Started at startup: bot plans by id and bot groups, e.g. ["wilderness-pvp", {"script":"roam","count":5,"at":{"x":3164,"y":3416,"z":0}}]. |
 | `Bots:retreatTeleportChance` | number (integer, >= 0, <= 100) | `25` | **PvP bot retreat teleport chance (%).** Percentage chance, rolled once when a PvP bot runs out of food, to teleport away (on the spot or after running for 3 to 5 seconds; at Wilderness level 20 or below); otherwise it flees on foot. A bot's own retreatChance parameter wins. |
 | `Bots:smarterPrayer` | boolean | `false` | **PvP bots: smarter prayer.** On: a PvP bot uses its protection prayers only against a player it has seen use one in the fight, and Smite (if it can) against anyone else. Off: it always protects against its opponent's combat style. Smite-only spots (Edgeville, Bounty Hunter) are not affected. A bot's own smarterPrayer parameter wins. |

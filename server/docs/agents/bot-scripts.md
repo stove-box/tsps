@@ -117,6 +117,7 @@ rewrite for a new `sdk.plan` feature; it needs a new *optional* field, and the o
 - **Add, never change.** A new feature is a new optional field on the plan, a row or a trigger's `args` (a row's own `trigger`, a
   row that starts after another, a new trigger id). An existing field never changes meaning, is never renamed and never becomes
   required; its absence means exactly what it meant before.
+- **`activity` is read and has no effect.** It named the deploy for a world setting that is gone (`Bots:allowedActivities`).
 - **Nested objects are the room to grow.** A trigger already carries its own `args`, and a row's `setup` and `params` are objects:
   extend those before adding a top-level field. A new top-level field is for something every plan could say.
 - **Validate the new field in `normalize`** (`plugins/player-sdk/plan/Plans.PlayerSdk.js`), which rebuilds a plan from the fields it knows:

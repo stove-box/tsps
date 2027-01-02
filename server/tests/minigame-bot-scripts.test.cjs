@@ -75,7 +75,6 @@ function world({ planId, players = [], ask = false, variables = null, answer = n
       if (answer) answers.find((option) => option.label === answer)?.then();
       return true;
     },
-    activityOf: (script) => `activity:${script}`,
   };
   w.tick = () => Triggers.tick(w.deps);
   w.answer = (name, label) => w.pending.get(name).find((option) => option.label === label).then();
@@ -99,7 +98,6 @@ test("every minigame plan's trigger logs a bot in while a real player waits, and
     const expected = planId === "castle-wars" ? 10 : 1;
     assert.equal(w.deployed.length, expected, `${planId}: its bots a tick while a real player waits`);
     assert.equal(w.deployed[0].source, `trigger:${planId}_1`);
-    assert.match(w.deployed[0].activity, /^activity:/, `${planId}: the world's bot settings know the deploy by its script`);
     assert.equal(w.removed.length, 0);
     w.players.length = 0;
     w.tick();

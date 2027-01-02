@@ -83,10 +83,8 @@ function scripts() {
 
 function answerScripts(event) {
   event.scripts = [...scripts().values()]
-    .map(({ id, name, description, style, params, members, draft, activity }) => ({
+    .map(({ id, name, description, style, params, members, draft }) => ({
       id, name, description, style, params, members: members === true, draft: draft === true,
-      // The world's Bots:allowedActivities is checked against this (activityOf in the plan); without it every script is "developer".
-      ...(typeof activity === "string" ? { activity } : {}),
     }));
 }
 

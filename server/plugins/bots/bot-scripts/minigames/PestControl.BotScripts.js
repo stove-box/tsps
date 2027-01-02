@@ -147,7 +147,6 @@ const pestControl = {
   description:
     "Plays Pest Control: crosses its lander's gangplank, then on the island guards the Void Knight or takes the portals as their shields drop, " +
     "spinners first for some. The plan kits it for its lander's level.",
-  activity: "pest-control",
   params: {
     lander: { type: "choice", label: "Lander", choices: LANDERS, default: LANDERS[0] },
     role: { type: "choice", label: "Role", choices: ["any", "attacker", "defender"], default: "any" },

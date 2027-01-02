@@ -159,9 +159,9 @@ function perform(ctx, order, nowMs) {
 
 /**
  * A minigame's bot script. `play(ctx, nowMs)` is the game's own decision (see the top of this file); `params` its
- * parameters (a team, a role, a tier); `activity` the game's id in the world's bot settings (Bots:allowedActivities).
+ * parameters (a team, a role, a tier).
  */
-function defineMinigameScript({ id, name, description, params = {}, play, activity, onStart: start }) {
+function defineMinigameScript({ id, name, description, params = {}, play, onStart: start }) {
   return {
     id, name, description,
     params: {
@@ -172,7 +172,6 @@ function defineMinigameScript({ id, name, description, params = {}, play, activi
     },
     // The plan keeps its briefing current while it plays.
     liveParams: true,
-    activity: activity ?? id,
     style: "tick",
     onStart(ctx) {
       ctx.state.minigame = { walkingTo: null, walkAgainAt: 0, travel: null, memo: {}, fought: false };

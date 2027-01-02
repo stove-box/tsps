@@ -159,7 +159,7 @@ function context({ S, deps, run, trigger, record }) {
         if (!where) return null;
         const { spawned } = deps.deployBots({
           script: given.script, count: 1, params: { ...(given.params ?? {}), ...params }, location: where, setup: given.setup,
-          prefix: given.prefix ?? "Bot", source, activity: deps.activityOf(given.script),
+          prefix: given.prefix ?? "Bot", source,
         });
         const [name] = spawned ?? [];
         if (name) {
@@ -197,7 +197,7 @@ function context({ S, deps, run, trigger, record }) {
  * Once a game tick: each running copy's trigger that is due. `deps.running()` gives [{ name, plan,
  * trigger, rows, record }] (Plans.triggered: the rows have the run's variables filled in);
  * `deps.entries()` the host's bots; `deps.deployBots`, `deps.removeBot`, `deps.ask(name, question,
- * answers)` and `deps.activityOf(script)`.
+ * answers)`.
  */
 function tick(deps) {
   ticks += 1;

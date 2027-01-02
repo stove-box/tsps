@@ -200,7 +200,6 @@ const bountyHunter = M.defineMinigameScript({
     "Plays Bounty Hunter: through the Ferox portal into the fort, coins into the Coffer, through a gate into the crater; hunts " +
     "the target its overlay names (or goes rogue on the nearest free player), fights on the PvP engine, and may leave through a gate " +
     "when out of food. The plan kits it for its combat band and style.",
-  activity: "bounty-hunter",
   params: {
     band: { type: "choice", label: "Combat band", choices: ["any", ...Object.keys(BANDS)], default: "any" },
     style: { type: "choice", label: "Style", choices: ["any", "melee", "range", "hybrid"], default: "any" },

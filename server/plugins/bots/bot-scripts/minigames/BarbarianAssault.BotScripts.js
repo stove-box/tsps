@@ -301,7 +301,6 @@ const barbarianAssault = {
   description:
     "Plays Barbarian Assault: joins a team at the Barbarian Outpost with its role, then ten waves of calls. The attacker shoots, the collector " +
     "gathers eggs, the defender baits and repairs the traps, the healer poisons and heals, and together they pass the Queen's eggs on.",
-  activity: "barbarian-assault",
   params: {
     role: { type: "choice", label: "Role", choices: ["any", ...ROLES], default: "any" },
     again: { type: "boolean", label: "Join another team after a game", default: false },

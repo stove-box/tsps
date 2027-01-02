@@ -110,7 +110,6 @@ const tzhaarFightPit = M.defineMinigameScript({
   id: "tzhaar_fight_pit",
   name: "TzHaar Fight Pit",
   description: "Fights in the TzHaar Fight Pit until one is left, round after round, with food from the bank in between. A round takes two players.",
-  activity: "tzhaar-fight-pit",
   params: {
     tier: { type: "choice", label: "Tier", choices: ["any", "novice", "intermediate", "veteran"], default: "any" },
     rounds: { type: "number", label: "Rounds (0 = forever)", default: 0, min: 0 },

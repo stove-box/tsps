@@ -128,7 +128,7 @@ async function play(name) {
   let clock = START_CLOCK;
   Date.now = () => clock;
   performance.now = () => clock - START_CLOCK;
-  PM.pluginConfigCache = { "Bots:allowedActivities": ["developer"] };
+  PM.pluginConfigCache = {};
   const quiet = { log: console.log, info: console.info, warn: console.warn };
   console.log = console.info = console.warn = () => {};
   try {

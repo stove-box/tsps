@@ -596,7 +596,6 @@ function triggerDeps(S) {
     deployBots,
     removeBot: (name) => need().removeBot(name),
     ask,
-    activityOf: (script) => need().scripts().get(script)?.activity ?? "developer",
   };
 }
 

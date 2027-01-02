@@ -1199,7 +1199,7 @@ function spawnRow(record, index, at, count, deployBots, used) {
   function spawn(location, amount, names) {
     const { spawned } = deployBots({
       script: row.script, count: amount, params: row.params, location, setup: row.setup, prefix: row.prefix ?? "Bot", source: record.source,
-      ...(names ? { names } : {}), ...(row.activity ? { activity: row.activity } : {}), ...(row.persistent ? { persistent: true } : {}),
+      ...(names ? { names } : {}), ...(row.persistent ? { persistent: true } : {}),
     });
     for (const name of spawned) {
       record.bots.push(name);

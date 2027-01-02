@@ -312,7 +312,7 @@ test("a trigger's bots get their row's grant when it logs them in, and lose it w
   const record = { bots: [], rowOf: new Map() };
   const t = Triggers._test.context({
     S: { log() {} },
-    deps: { deployBots: () => ({ spawned: ["Bot 77"] }), removeBot() {}, activityOf: () => null, entries: () => [] },
+    deps: { deployBots: () => ({ spawned: ["Bot 77"] }), removeBot() {}, entries: () => [] },
     run: { name: "brain-trigger_1", plan: "brain-trigger", trigger: { id: "probe" }, rows: [row], record },
     trigger: { id: "probe" },
     record: Triggers._test.recordOf("brain-trigger_1"),

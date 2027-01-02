@@ -99,17 +99,17 @@ function scripts() {
 }
 
 /** Logs bots in on a script: an automatic plan of one row, deployed (sdk.plan.run). */
-function deploy({ script, params, count = 1, location, setup, names, prefix, source = "control", activity }) {
+function deploy({ script, params, count = 1, location, setup, names, prefix, source = "control" }) {
   if (!script) throw new Error("Name a script");
   if (!location) throw new Error("Give a location { x, y, z }");
-  const result = Plan.run({ script, params, count, at: location, setup, names, prefix, source, activity });
+  const result = Plan.run({ script, params, count, at: location, setup, names, prefix, source });
   if (!result.ok && result.problems.length) throw new Error(result.problems[0].replace(/^row 1: /, ""));
   return { ok: result.ok, spawned: result.spawned, plan: result.plan };
 }
 
 /** The host's own login, for sdk.plan: bots log in on a row of a plan. */
-function hostDeploy({ script, params, count = 1, location, setup, names, prefix, source = "plan", activity, persistent }) {
-  return { spawned: Host.deploy({ script, params, count, at: location, setup, names, prefix, source, activity, persistent }) };
+function hostDeploy({ script, params, count = 1, location, setup, names, prefix, source = "plan", persistent }) {
+  return { spawned: Host.deploy({ script, params, count, at: location, setup, names, prefix, source, persistent }) };
 }
 
 function assign({ username, script, params }) {

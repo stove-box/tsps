@@ -181,29 +181,15 @@ function directNext(entry, nowMs) {
   entry.playing = { script: child.id, params, label: pick.label ?? child.name, since: nowMs, until: nowMs + (pick.forMs ?? Infinity) };
 }
 
-// The world's say over which bots may log in: the "Bots:allowedActivities" world config
-// (docs/world-configuration.md).
-const ALLOWED_ACTIVITIES_CONFIG = "Bots:allowedActivities";
-
-/** Throws unless the world lets bots log in for `activity` (a minigame's id, "world" or "developer"). */
-function checkActivityAllowed(activity) {
-  const allowed = host.api.getPluginConfig?.(ALLOWED_ACTIVITIES_CONFIG);
-  if (Array.isArray(allowed) && !allowed.includes(activity)) throw new Error(`This world does not allow ${activity} bots`);
-}
-
 /**
  * Logs bots in on a script. `at` is { x, y, z }; `names` the usernames to use (else generated from
  * `prefix`); `setup` account setups (accounts/setup/Setup.AccountSetup, or a list) the plan hands out;
- * `activity` what the world's bot settings know the deploy as: a minigame's id, "world" for the
- * startup population (source "population" or "population:<plan>"), else "developer".
  * `persistent` makes them saved players (normal player saving): the saved accounts of the script's pool
  * that are offline (and match the script's `traits` in `params`) log back in where they left, with
  * their own account (no setup), and only the rest are new accounts, which get the setup and the pool.
  * Returns the usernames logged in.
  */
-function deploy({ script: scriptId, params = {}, count = 1, at, names = null, prefix = "Bot", setup = null, source = "control", persistent = false,
-  activity = String(source).split(":")[0] === "population" ? "world" : "developer" }) {
-  checkActivityAllowed(activity);
+function deploy({ script: scriptId, params = {}, count = 1, at, names = null, prefix = "Bot", setup = null, source = "control", persistent = false }) {
   const script = scriptById(scriptId);
   const { resolveParams } = require("../player-sdk/runtime/Script.PlayerSdk");
   const resolved = resolveParams(script, params);

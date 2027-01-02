@@ -454,8 +454,7 @@ read-only reference tables of the scripts, listed in `tests/bot-scripts-sdk-only
 row for it, then a trigger only if bots should come on their own.
 
 **Change how bots log in** (names, accounts, where they appear): `Host.Bots.js` `deploy` and the plan row
-(`persistent`, a setup `generate`), never the script. **Restrict it per world**: `Bots:allowedActivities` (a trigger's bots
-count as their script's `activity`, e.g. `castle-wars`).
+(`persistent`, a setup `generate`), never the script.
 
 ## Running a single script
 

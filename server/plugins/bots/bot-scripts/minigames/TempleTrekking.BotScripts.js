@@ -195,7 +195,6 @@ const templeTrekking = {
   description:
     "Escorts somebody between Burgh de Rott and Paterdomus: fights what comes up, mends the bridge, crosses the river and trades the reward " +
     "token. With `again` it stocks up at the bank and takes somebody back the other way.",
-  activity: "temple-trekking",
   params: {
     direction: { type: "choice", label: "Going to", choices: Object.keys(OTHER_WAY), default: "temple" },
     route: { type: "choice", label: "Route", choices: ["slow", "moderate", "fast"], default: "slow" },

@@ -90,7 +90,6 @@ const intelligenceGathering = {
   description:
     "Hunts Kourend's gangs: reads the information board in Shayzien, waits where they are to meet, beats the gang boss and hands its papers to " +
     "Captain Ginea for a training manual. With `again` it goes on to the next meeting.",
-  activity: "intelligence-gathering",
   params: {
     again: { type: "boolean", label: "Go on to the next meeting", default: false },
   },

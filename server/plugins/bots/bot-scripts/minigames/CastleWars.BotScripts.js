@@ -275,7 +275,6 @@ const castleWars = M.defineMinigameScript({
     "Plays Castle Wars: joins from a lobby portal, then in its role runs for the enemy standard and carries it home, " +
     "storms the enemy's large door and flag room, or guards its own stand, fighting enemies close by. " +
     "The plan's kit leaves the head and cape bare for the team's hood and cloak, and carries no food.",
-  activity: "castle-wars",
   params: {
     role: { type: "choice", label: "Role", choices: ROLES, default: "attacker" },
     team: { type: "choice", label: "Portal", choices: ["guthix", "saradomin", "zamorak"], default: "guthix" },

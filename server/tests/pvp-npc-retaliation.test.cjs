@@ -26,7 +26,7 @@ const step = () => { clock += 600; core.World.process(); };
 let nextName = 1;
 before(async () => {
   await CachePipeline.initialize(path.resolve(__dirname, ".."));
-  PM.pluginConfigCache = { "Bots:allowedActivities": ["developer"] };
+  PM.pluginConfigCache = {};
   PM.loadFromDirectory(path.resolve(__dirname, "../plugins"));
   PM.emitServerStartup({});
   RegionManager.init();

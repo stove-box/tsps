@@ -116,7 +116,6 @@ const pvpArena = M.defineMinigameScript({
   description:
     "Plays ranked 1v1 duels at the Emir's Arena: signs up in the Duels group, takes the staging area steps when invited, says it is " +
     "ready, fights with the week's build and leaves. Two signed-up players are needed for a duel.",
-  activity: "pvp-arena",
   params: { again: { type: "boolean", label: "Sign up again after a duel", default: false } },
   play,
 });

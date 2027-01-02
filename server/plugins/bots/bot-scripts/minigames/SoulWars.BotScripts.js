@@ -255,7 +255,6 @@ const soulWars = M.defineMinigameScript({
     "Plays Soul Wars: passes the waiting-area barrier, then in the arena takes bandages, leaves its base through its " +
     "barrier and fights enemies close by; else it hunts Forgotten Souls and sacrifices fragments at the obelisk, holds " +
     "the places its team doesn't, or goes for the enemy avatar once it is weak.",
-  activity: "soul-wars",
   params: {
     role: { type: "choice", label: "Role", choices: ["any", ...ROLES], default: "any" },
     tier: { type: "choice", label: "Kit tier", choices: ["any", ...TIERS], default: "any" },
